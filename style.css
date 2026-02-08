@@ -1,0 +1,170 @@
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+    background:black;
+}
+
+/* Sprinkle Layer */
+#sprinkle-layer{
+    position:fixed;
+    top:0;
+    left:0;
+    height:100vh;
+    width:100vw;
+    pointer-events:none;
+    z-index:9999;
+}
+
+/* Base Page */
+.page{
+    height:100vh;
+    width:100vw;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    color:white;
+    position:absolute;
+    top:0;
+    left:0;
+    overflow:hidden;
+}
+
+.page.active{display:flex;}
+
+/* PAGE 1 */
+.page1{
+    background: radial-gradient(circle,#050b1c,#000);
+    animation:sadPulse 6s infinite alternate;
+}
+
+/* PAGE 2 - Animated sad background */
+.page2{
+    background: linear-gradient(120deg,#020202,#0f0c29,#302b63,#24243e);
+    background-size:400% 400%;
+    animation:sadMove 10s ease infinite;
+}
+
+/* PAGE 3 */
+.page3{
+    background: radial-gradient(circle,#4b0000,#8b0000,#000);
+    animation:redPulse 5s infinite alternate;
+}
+
+/* Animations */
+@keyframes sadPulse{
+    from{filter:brightness(0.6);}
+    to{filter:brightness(1);}
+}
+
+@keyframes sadMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+@keyframes redPulse{
+    from{filter:brightness(0.7);}
+    to{filter:brightness(1.2);}
+}
+
+/* Emerging Name */
+.emerge-name{
+    position:absolute;
+    font-size:20px;
+    opacity:0;
+    animation:emerge 3s forwards;
+    font-weight:bold;
+    color:white;
+    text-shadow:0 0 20px #fff,0 0 40px #ff9,0 0 80px #ff9;
+}
+
+@keyframes emerge{
+    0%{transform:scale(0.1) translateY(200px); opacity:0;}
+    60%{opacity:0.4;}
+    100%{transform:scale(2.2) translateY(0); opacity:0.15;}
+}
+
+.title{
+    z-index:5;
+}
+
+/* Buttons */
+.next{
+    margin-top:30px;
+    padding:14px 40px;
+    border:none;
+    border-radius:40px;
+    background:#ff5e7e;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    box-shadow:0 0 30px #ff5e7e;
+    z-index:5;
+}
+
+/* Cards */
+.card{
+    background:rgba(0,0,0,0.65);
+    padding:35px;
+    border-radius:30px;
+    max-width:700px;
+    box-shadow:0 0 60px rgba(255,255,255,0.15);
+}
+
+/* Sad Card Float */
+.sad-card{
+    animation:floatSad 4s infinite alternate;
+}
+
+@keyframes floatSad{
+    from{transform:translateY(0);}
+    to{transform:translateY(-18px);}
+}
+
+/* Final */
+.red{
+    border:1px solid rgba(255,255,255,0.25);
+}
+
+/* Crying */
+.cry{
+    animation:shake 0.4s infinite;
+}
+
+@keyframes shake{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-6px);}
+    50%{transform:translateX(6px);}
+    75%{transform:translateX(-6px);}
+    100%{transform:translateX(0);}
+}
+
+.promise{font-size:18px;}
+.extra{margin-top:15px;font-size:18px;}
+
+/* Falling Elements */
+.fall{
+    position:absolute;
+    top:-50px;
+    font-size:28px;
+    animation:fall linear forwards;
+    pointer-events:none;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-50px);
+        opacity:1;
+    }
+    to{
+        transform:translateY(120vh);
+        opacity:0;
+    }
+}
